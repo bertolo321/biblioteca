@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteBase /biblioteca/public/
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^([a-z_]+)/?$ index.php?page=$1 [QSA,L]
+RewriteRule ^([a-z_]+)/([a-z_]+)/?$ index.php?page=$1&action=$2 [QSA,L]
+RewriteRule ^([a-z_]+)/([a-z_]+)/([0-9]+)/?$ index.php?page=$1&action=$2&id=$3 [QSA,L]

@@ -1,0 +1,22 @@
+<?php
+// Acrescento somente a ação 'detalhes'.
+// Coloque este bloco dentro do seu controllers/LivrosController.php
+// imediatamente após o require bootstrap e as definições iniciais de $action, $per_page.
+// Se preferir substituir o arquivo inteiro, mantenha suas demais ações como estão.
+
+if (($action ?? '') === 'detalhes') {
+  $q = trim($_GET['q'] ?? '');
+  $params = []; $where = "";
+  if ($q !== '') {
+    $where = "WHERE titulo LIKE ? OR autor LIKE ? OR editora LIKE ? OR numero_livro LIKE ? OR genero LIKE ? OR categoria LIKE ?";
+    $like = '%'.$q.'%'; $params = [$like,$like,$like,$like,$like,$like];
+  }
+  $st = $pdo->prepare("SELECT 
+      numero_livro, titulo, autor, editora, ano_publicacao, edicao, genero, categoria, data_aquisicao,
+      exemplares_totais, exemplares_disponiveis, extraviados
+    FROM livros $where ORDER BY titulo ASC");
+  $st->execute($params);
+  $fichas = $st->fetchAll();
+  include __DIR__ . '/../views/livros/detalhes.php';
+  exit;
+}

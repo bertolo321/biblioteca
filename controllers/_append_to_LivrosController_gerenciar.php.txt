@@ -1,0 +1,22 @@
+<?php
+// Dentro de controllers/LivrosController.php, adicione depois da leitura de $action:
+if ($action === 'gerenciar') {
+  $per_page = 10;
+  $q = trim($_GET['q'] ?? '');
+  $page = max(1, (int)($_GET['p'] ?? 1));
+  $offset = ($page-1)*$per_page;
+  $params = []; $where = "";
+  if ($q !== '') {
+    $where = "WHERE titulo LIKE ? OR autor LIKE ? OR numero_livro LIKE ? OR genero LIKE ? OR categoria LIKE ?";
+    $like = '%'.$q.'%'; $params = [$like,$like,$like,$like,$like];
+  }
+  $stc = $pdo->prepare("SELECT COUNT(*) c FROM livros $where"); $stc->execute($params);
+  $total = (int)($stc->fetch()['c'] ?? 0);
+
+  $st = $pdo->prepare("SELECT * FROM livros $where ORDER BY id DESC LIMIT $per_page OFFSET $offset");
+  $st->execute($params);
+  $livros = $st->fetchAll();
+
+  include __DIR__ . '/../views/livros/gerenciar.php';
+  exit;
+}

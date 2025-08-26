@@ -1,0 +1,28 @@
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / temporários
+*.log
+*.tmp
+*.cache
+
+# Uploads e gerados
+biblioteca/public/uploads/
+biblioteca/public/cache/
+
+# Arquivos locais/segredo
+.env
+.env.*
+config/*.local.php
+
+# Backups
+*.zip
+*.rar
+*.7z
+
+# Bancos locais (se não quiser versionar)
+*.sql
+db/*.sql

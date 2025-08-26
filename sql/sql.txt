@@ -1,0 +1,124 @@
+LastSessions<|||>1<|||>Laragon.MySQL
+LastActiveSession<|||>1<|||>Laragon.MySQL
+ColWidths_connform.ListSessions<|||>1<|||>163,50,50,50,50,50,10
+ColsVisible_connform.ListSessions<|||>1<|||>0,1,4,6
+ColPositions_connform.ListSessions<|||>1<|||>0,1,2,3,4,5,6
+ColSort_connform.ListSessions<|||>1<|||>0,0
+ColWidths_frmTableEditor.listColumns<|||>1<|||>40,100,152,90,60,65,50,117,130,139,100,100
+ColsVisible_frmTableEditor.listColumns<|||>1<|||>0,1,2,3,4,5,6,7,8,9,10,11
+ColPositions_frmTableEditor.listColumns<|||>1<|||>0,1,2,3,4,5,6,7,8,9,10,11
+ColSort_frmTableEditor.listColumns<|||>1<|||>-1,0
+ColWidths_frmTableEditor.treeIndexes<|||>1<|||>182,100,80,120,80
+ColsVisible_frmTableEditor.treeIndexes<|||>1<|||>0,1,2,3,4
+ColPositions_frmTableEditor.treeIndexes<|||>1<|||>0,1,2,3,4
+ColSort_frmTableEditor.treeIndexes<|||>1<|||>-1,0
+ColWidths_frmTableEditor.listForeignKeys<|||>1<|||>188,80,100,80,80,80
+ColsVisible_frmTableEditor.listForeignKeys<|||>1<|||>0,1,2,3,4,5
+ColPositions_frmTableEditor.listForeignKeys<|||>1<|||>0,1,2,3,4,5
+ColSort_frmTableEditor.listForeignKeys<|||>1<|||>-1,0
+ColWidths_frmTableEditor.listCheckConstraints<|||>1<|||>200,408
+ColsVisible_frmTableEditor.listCheckConstraints<|||>1<|||>0,1
+ColPositions_frmTableEditor.listCheckConstraints<|||>1<|||>0,1
+ColSort_frmTableEditor.listCheckConstraints<|||>1<|||>-1,0
+MainWinOnMonitor<|||>3<|||>0
+ColWidths_MainForm.ListDatabases<|||>1<|||>150,80,50,50,50,50,50,50,50,50,120
+ColsVisible_MainForm.ListDatabases<|||>1<|||>0,1,2,3,4,5,6,7,8,9,10
+ColPositions_MainForm.ListDatabases<|||>1<|||>0,1,2,3,4,5,6,7,8,9,10
+ColSort_MainForm.ListDatabases<|||>1<|||>0,0
+ColWidths_MainForm.ListVariables<|||>1<|||>160,200,316
+ColsVisible_MainForm.ListVariables<|||>1<|||>0,1,2
+ColPositions_MainForm.ListVariables<|||>1<|||>0,1,2
+ColSort_MainForm.ListVariables<|||>1<|||>0,0
+ColWidths_MainForm.ListStatus<|||>1<|||>160,316,100,100
+ColsVisible_MainForm.ListStatus<|||>1<|||>0,1,2,3
+ColPositions_MainForm.ListStatus<|||>1<|||>0,1,2,3
+ColSort_MainForm.ListStatus<|||>1<|||>0,0
+ColWidths_MainForm.ListProcesses<|||>1<|||>70,80,80,80,80,50,50,186
+ColsVisible_MainForm.ListProcesses<|||>1<|||>0,1,2,3,4,5,6,7
+ColPositions_MainForm.ListProcesses<|||>1<|||>0,1,2,3,4,5,6,7
+ColSort_MainForm.ListProcesses<|||>1<|||>0,1
+ColWidths_MainForm.ListCommandStats<|||>1<|||>120,100,100,100,256
+ColsVisible_MainForm.ListCommandStats<|||>1<|||>0,1,2,3,4
+ColPositions_MainForm.ListCommandStats<|||>1<|||>0,1,2,3,4
+ColSort_MainForm.ListCommandStats<|||>1<|||>1,1
+ColWidths_MainForm.ListTables<|||>1<|||>120,70,70,120,120,70,100,50,70,70,70,70,70,90,120,70,70,70,50
+ColsVisible_MainForm.ListTables<|||>1<|||>0,1,2,3,4,5,6,18
+ColPositions_MainForm.ListTables<|||>1<|||>0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18
+ColSort_MainForm.ListTables<|||>1<|||>0,0
+MainWinWidth<|||>3<|||>881
+MainWinHeight<|||>3<|||>467
+FileDialogEncoding_MainForm<|||>3<|||>0
+MainWinMaximized<|||>3<|||>1
+ExportSQL_Filenames<|||>1<|||>C:\Users\andre\Downloads\biblioteca.sql<{{{><}}}>biblioteca<{{{><}}}>
+SQLFile0<|||>1<|||>E:\laragon\www\biblioteca\sql\biblioteca.sql
+SQLFile1<|||>1<|||>E:\final\biblioteca_versao_beta\biblioteca.sql
+SQLFile2<|||>1<|||>E:\laragon\bin\heidisql\Backups\query-tab-2025-07-31_21-54-08-798.sql
+SQLFile3<|||>1<|||>E:\laragon\bin\heidisql\Backups\query-tab-2025-07-31_20-58-25-991.sql
+SQLFile4<|||>1<|||>D:\crud\crud_videos\banco.sql
+SQLFile5<|||>1<|||>D:\crud\crud_simples_com_sql\banco.sql
+Servers\Laragon.MySQL\SessionCreated<|||>1<|||>2024-12-16 22:28:25
+Servers\Laragon.MySQL\Host<|||>1<|||>127.0.0.1
+Servers\Laragon.MySQL\WindowsAuth<|||>3<|||>0
+Servers\Laragon.MySQL\CleartextPluginEnabled<|||>3<|||>0
+Servers\Laragon.MySQL\User<|||>1<|||>root
+Servers\Laragon.MySQL\Password<|||>1<|||>2
+Servers\Laragon.MySQL\LoginPrompt<|||>3<|||>0
+Servers\Laragon.MySQL\Port<|||>1<|||>3306
+Servers\Laragon.MySQL\NetType<|||>3<|||>0
+Servers\Laragon.MySQL\Compressed<|||>3<|||>0
+Servers\Laragon.MySQL\LocalTimeZone<|||>3<|||>0
+Servers\Laragon.MySQL\QueryTimeout<|||>3<|||>30
+Servers\Laragon.MySQL\KeepAlive<|||>3<|||>20
+Servers\Laragon.MySQL\FullTableStatus<|||>3<|||>1
+Servers\Laragon.MySQL\Databases<|||>1<|||>
+Servers\Laragon.MySQL\Library<|||>1<|||>libmariadb.dll
+Servers\Laragon.MySQL\Comment<|||>1<|||>
+Servers\Laragon.MySQL\StartupScriptFilename<|||>1<|||>
+Servers\Laragon.MySQL\TreeBackground<|||>3<|||>536870911
+Servers\Laragon.MySQL\SSHtunnelActive<|||>3<|||>0
+Servers\Laragon.MySQL\SshExecutable<|||>1<|||>
+Servers\Laragon.MySQL\SSHtunnelHost<|||>1<|||>
+Servers\Laragon.MySQL\SSHtunnelHostPort<|||>3<|||>22
+Servers\Laragon.MySQL\SSHtunnelUser<|||>1<|||>
+Servers\Laragon.MySQL\SSHtunnelPassword<|||>1<|||>8
+Servers\Laragon.MySQL\SSHtunnelTimeout<|||>3<|||>4
+Servers\Laragon.MySQL\SSHtunnelPrivateKey<|||>1<|||>
+Servers\Laragon.MySQL\SSHtunnelPort<|||>3<|||>3307
+Servers\Laragon.MySQL\SSL_Active<|||>3<|||>0
+Servers\Laragon.MySQL\SSL_Key<|||>1<|||>
+Servers\Laragon.MySQL\SSL_Cert<|||>1<|||>
+Servers\Laragon.MySQL\SSL_CA<|||>1<|||>
+Servers\Laragon.MySQL\SSL_Cipher<|||>1<|||>
+Servers\Laragon.MySQL\SSL_Verification<|||>3<|||>2
+Servers\Laragon.MySQL\IgnoreDatabasePattern<|||>1<|||>
+Servers\Laragon.MySQL\LogFileDdl<|||>3<|||>0
+Servers\Laragon.MySQL\LogFileDml<|||>3<|||>0
+Servers\Laragon.MySQL\LogFilePath<|||>1<|||>C:\Users\Leo\AppData\Roaming\HeidiSQL\Logs\%session\%db\%y%m%d.sql
+Servers\Laragon.MySQL\ServerVersionFull<|||>1<|||>8.4.3 - MySQL Community Server - GPL
+Servers\Laragon.MySQL\ConnectCount<|||>3<|||>8
+Servers\Laragon.MySQL\ServerVersion<|||>3<|||>80403
+Servers\Laragon.MySQL\LastConnect<|||>1<|||>2025-08-19 19:11:14
+Servers\Laragon.MySQL\lastUsedDB<|||>1<|||>biblioteca
+Servers\Laragon.MySQL\QueryHistory\1<|||>1<|||>2025-07-31 21:46:01|crud_simples|78|<{{{><}}}>CREATE DATABASE crud_simples CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;<{{{><}}}>USE crud_simples;<{{{><}}}><{{{><}}}>CREATE TABLE pessoas (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    nome VARCHAR(100) NOT NULL,<{{{><}}}>    email VARCHAR(100) NOT NULL,<{{{><}}}>    telefone VARCHAR(20),<{{{><}}}>    imagem VARCHAR(255)<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\2<|||>1<|||>2025-07-31 21:54:12|crud_videos|63|<{{{><}}}>CREATE DATABASE crud_videos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;<{{{><}}}>USE crud_videos;<{{{><}}}><{{{><}}}>CREATE TABLE videos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    titulo VARCHAR(150) NOT NULL,<{{{><}}}>    descricao TEXT,<{{{><}}}>    link VARCHAR(255) NOT NULL,<{{{><}}}>    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\4<|||>1<|||>2025-08-06 15:10:03|biblioteca|203|<{{{><}}}>DROP DATABASE biblioteca;
+Servers\Laragon.MySQL\QueryHistory\3<|||>1<|||>2025-08-06 15:11:00|biblioteca|62|CREATE TABLE alunos (<{{{><}}}>  id_aluno INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  nome VARCHAR(100) NOT NULL,<{{{><}}}>  cpf VARCHAR(14) UNIQUE NOT NULL<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\6<|||>1<|||>2025-08-06 15:11:14|biblioteca|47|<{{{><}}}>CREATE TABLE livros (<{{{><}}}>  id_livro INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  titulo VARCHAR(150) NOT NULL,<{{{><}}}>  autor VARCHAR(100) NOT NULL,<{{{><}}}>  ano INT,<{{{><}}}>  genero VARCHAR(50),<{{{><}}}>  quantidade INT DEFAULT 1<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\7<|||>1<|||>2025-08-06 15:11:36|biblioteca|78|CREATE TABLE emprestimos (<{{{><}}}>  id_emprestimo INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  id_aluno INT,<{{{><}}}>  id_livro INT,<{{{><}}}>  data_emprestimo DATE NOT NULL,<{{{><}}}>  data_devolucao DATE,<{{{><}}}>  status ENUM('emprestado','devolvido','atrasado') DEFAULT 'emprestado',<{{{><}}}>  FOREIGN KEY (id_aluno) REFERENCES alunos(id_aluno),<{{{><}}}>  FOREIGN KEY (id_livro) REFERENCES livros(id_livro)<{{{><}}}>);<{{{><}}}><{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\8<|||>1<|||>2025-08-06 18:33:59||15|CREATE DATABASE biblioteca;<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\9<|||>1<|||>2025-08-06 18:34:35|biblioteca|109|CREATE TABLE alunos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    nome VARCHAR(100) NOT NULL,<{{{><}}}>    cpf VARCHAR(14) NOT NULL UNIQUE<{{{><}}}>);<{{{><}}}><{{{><}}}>-- Tabela de livros<{{{><}}}>CREATE TABLE livros (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    titulo VARCHAR(150) NOT NULL,<{{{><}}}>    autor VARCHAR(100),<{{{><}}}>    ano INT,<{{{><}}}>    genero VARCHAR(50),<{{{><}}}>    quantidade INT DEFAULT 1<{{{><}}}>);<{{{><}}}><{{{><}}}>-- Tabela de empréstimos<{{{><}}}>CREATE TABLE emprestimos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    aluno_id INT NOT NULL,<{{{><}}}>    livro_id INT NOT NULL,<{{{><}}}>    data_emprestimo DATE NOT NULL DEFAULT CURRENT_DATE,<{{{><}}}>    data_devolucao DATE,<{{{><}}}>    FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,<{{{><}}}>    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE CASCADE<{{{><}}}>);
+Servers\Laragon.MySQL\QueryHistory\10<|||>1<|||>2025-08-06 18:35:30|biblioteca|0|<{{{><}}}><{{{><}}}><{{{><}}}>CREATE TABLE emprestimos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    aluno_id INT NOT NULL,<{{{><}}}>    livro_id INT NOT NULL,<{{{><}}}>    data_emprestimo DATE NOT NULL DEFAULT CURRENT_DATE,<{{{><}}}>    data_devolucao DATE,<{{{><}}}>    FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,<{{{><}}}>    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE CASCADE<{{{><}}}>);
+Servers\Laragon.MySQL\QueryHistory\11<|||>1<|||>2025-08-06 18:40:16|biblioteca|62|DROP TABLE IF EXISTS emprestimos;<{{{><}}}>DROP TABLE IF EXISTS alunos;<{{{><}}}>DROP TABLE IF EXISTS livros;
+Servers\Laragon.MySQL\QueryHistory\12<|||>1<|||>2025-08-06 18:40:40|biblioteca|63|CREATE TABLE alunos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    nome VARCHAR(100) NOT NULL,<{{{><}}}>    cpf VARCHAR(14) NOT NULL UNIQUE<{{{><}}}>);
+Servers\Laragon.MySQL\QueryHistory\13<|||>1<|||>2025-08-06 18:40:59|biblioteca|47|CREATE TABLE livros (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    titulo VARCHAR(150) NOT NULL,<{{{><}}}>    autor VARCHAR(100),<{{{><}}}>    ano INT,<{{{><}}}>    genero VARCHAR(50),<{{{><}}}>    quantidade INT DEFAULT 1<{{{><}}}>);
+Servers\Laragon.MySQL\QueryHistory\14<|||>1<|||>2025-08-06 18:41:14|biblioteca|0|CREATE TABLE emprestimos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    aluno_id INT NOT NULL,<{{{><}}}>    livro_id INT NOT NULL,<{{{><}}}>    data_emprestimo DATE NOT NULL DEFAULT CURRENT_DATE,<{{{><}}}>    data_devolucao DATE,<{{{><}}}>    FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,<{{{><}}}>    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE CASCADE<{{{><}}}>);
+Servers\Laragon.MySQL\QueryHistory\15<|||>1<|||>2025-08-06 18:41:46|biblioteca|94|CREATE TABLE emprestimos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    aluno_id INT NOT NULL,<{{{><}}}>    livro_id INT NOT NULL,<{{{><}}}>    data_emprestimo DATE NOT NULL DEFAULT (CURRENT_DATE),<{{{><}}}>    data_devolucao DATE DEFAULT NULL,<{{{><}}}>    FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,<{{{><}}}>    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE CASCADE<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\16<|||>1<|||>2025-08-06 18:47:53|biblioteca|47|ALTER TABLE emprestimos ADD COLUMN status ENUM('ativo', 'devolvido') DEFAULT 'ativo';<{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\17<|||>1<|||>2025-08-06 19:08:02|biblioteca|203|CREATE DATABASE biblioteca;<{{{><}}}><{{{><}}}>USE biblioteca;<{{{><}}}><{{{><}}}>CREATE TABLE livros (<{{{><}}}>  id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  titulo VARCHAR(100),<{{{><}}}>  autor VARCHAR(100),<{{{><}}}>  editora VARCHAR(50),<{{{><}}}>  ano INT,<{{{><}}}>  quantidade INT<{{{><}}}>);<{{{><}}}><{{{><}}}>CREATE TABLE alunos (<{{{><}}}>  id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  nome VARCHAR(100),<{{{><}}}>  cpf CHAR(14) UNIQUE<{{{><}}}>);<{{{><}}}><{{{><}}}>CREATE TABLE emprestimos (<{{{><}}}>  id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  id_livro INT,<{{{><}}}>  id_aluno INT,<{{{><}}}>  data_emprestimo DATE,<{{{><}}}>  data_devolucao DATE,<{{{><}}}>  status ENUM('emprestado', 'devolvido') DEFAULT 'emprestado',<{{{><}}}>  FOREIGN KEY (id_livro) REFERENCES livros(id),<{{{><}}}>  FOREIGN KEY (id_aluno) REFERENCES alunos(id)<{{{><}}}>);<{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\18<|||>1<|||>2025-08-06 19:55:26||31|CREATE DATABASE biblioteca;
+Servers\Laragon.MySQL\QueryHistory\5<|||>1<|||>2025-08-06 21:39:41|biblioteca|31|ALTER TABLE livros<{{{><}}}>  ADD COLUMN editora VARCHAR(100) AFTER autor,<{{{><}}}>  ADD COLUMN ano INT AFTER editora,<{{{><}}}>  ADD COLUMN genero VARCHAR(50) AFTER ano,<{{{><}}}>  ADD COLUMN exemplares INT AFTER genero;<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\19<|||>1<|||>2025-08-06 21:52:56|biblioteca|156|ALTER TABLE alunos<{{{><}}}>  ADD COLUMN cpf VARCHAR(14) UNIQUE AFTER nome;<{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\20<|||>1<|||>2025-08-06 23:03:36|biblioteca|32|ALTER TABLE emprestimos ADD status VARCHAR(20) DEFAULT 'pendente';<{{{><}}}><{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\21<|||>1<|||>2025-08-06 23:16:18|biblioteca|203|<{{{><}}}>CREATE DATABASE IF NOT EXISTS biblioteca;<{{{><}}}>USE biblioteca;<{{{><}}}><{{{><}}}>CREATE TABLE IF NOT EXISTS alunos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    nome VARCHAR(100) NOT NULL,<{{{><}}}>    email VARCHAR(100),<{{{><}}}>    cpf VARCHAR(14) NOT NULL UNIQUE<{{{><}}}>);<{{{><}}}><{{{><}}}>CREATE TABLE IF NOT EXISTS livros (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    titulo VARCHAR(150) NOT NULL,<{{{><}}}>    autor VARCHAR(100),<{{{><}}}>    ano INT<{{{><}}}>);<{{{><}}}><{{{><}}}>CREATE TABLE IF NOT EXISTS emprestimos (<{{{><}}}>    id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>    id_aluno INT NOT NULL,<{{{><}}}>    id_livro INT NOT NULL,<{{{><}}}>    data_emprestimo DATE NOT NULL,<{{{><}}}>    data_devolucao DATE DEFAULT NULL,<{{{><}}}>    status VARCHAR(20) DEFAULT 'pendente',<{{{><}}}>    FOREIGN KEY (id_aluno) REFERENCES alunos(id) ON DELETE CASCADE,<{{{><}}}>    FOREIGN KEY (id_livro) REFERENCES livros(id) ON DELETE CASCADE<{{{><}}}>);<{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\22<|||>1<|||>2025-08-11 20:53:38|academia|156|-- schema.sql<{{{><}}}>CREATE DATABASE IF NOT EXISTS academia<{{{><}}}>  DEFAULT CHARACTER SET utf8mb4<{{{><}}}>  COLLATE utf8mb4_unicode_ci;<{{{><}}}><{{{><}}}>USE academia;<{{{><}}}><{{{><}}}>CREATE TABLE IF NOT EXISTS respostas_qualidade (<{{{><}}}>  id INT AUTO_INCREMENT PRIMARY KEY,<{{{><}}}>  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,<{{{><}}}>  ip VARCHAR(45),<{{{><}}}>  nps TINYINT UNSIGNED NOT NULL,           -- 0..10<{{{><}}}>  equipamentos TINYINT UNSIGNED NOT NULL,  -- 1..5<{{{><}}}>  limpeza TINYINT UNSIGNED NOT NULL,       -- 1..5<{{{><}}}>  atendimento TINYINT UNSIGNED NOT NULL,   -- 1..5<{{{><}}}>  horarios TINYINT UNSIGNED NOT NULL       -- 1..5<{{{><}}}>);<{{{><}}}><{{{><}}}>CREATE INDEX idx_respostas_criado_em ON respostas_qualidade (criado_em);<{{{><}}}><{{{><}}}><{{{><}}}>
+Servers\Laragon.MySQL\QueryHistory\23<|||>1<|||>2025-08-19 23:09:03|biblioteca|63|ALTER TABLE emprestimos ADD COLUMN renovacoes INT DEFAULT 0;<{{{><}}}>

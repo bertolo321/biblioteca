@@ -1,0 +1,35 @@
+<?php
+// Adicione este bloco dentro de controllers/EmprestimosController.php (após o bootstrap e antes do switch final de listagem)
+// ROTA: /emprestimos/buscar_livros?q=term&disp=1
+if (($action ?? '') === 'buscar_livros') {
+  header('Content-Type: application/json; charset=utf-8');
+  $q = trim($_GET['q'] ?? '');
+  $apenas_disp = isset($_GET['disp']) ? (int)$_GET['disp'] : 1;
+  $params = [];
+  $where  = "WHERE 1=1";
+  if ($q !== '') {
+    $where .= " AND (l.titulo LIKE ? OR l.autor LIKE ? OR l.numero_livro LIKE ? OR l.categoria LIKE ? OR l.genero LIKE ?)";
+    $like = "%".$q."%";
+    $params = [$like,$like,$like,$like,$like];
+  }
+  if ($apenas_disp) { $where .= " AND l.exemplares_disponiveis > 0"; }
+  $sql = "SELECT l.id, l.titulo, l.autor, l.numero_livro, l.categoria, l.genero, l.exemplares_disponiveis
+          FROM livros l $where ORDER BY l.titulo ASC LIMIT 25";
+  $st = $pdo->prepare($sql);
+  $st->execute($params);
+  $rows = $st->fetchAll();
+  $out = [];
+  foreach ($rows as $r) {
+    $label = $r['titulo'];
+    if (!empty($r['autor'])) $label .= " — " . $r['autor'];
+    if (!empty($r['numero_livro'])) $label .= " (Nº " . $r['numero_livro'] . ")";
+    $label .= " [Disp. " . (int)$r['exemplares_disponiveis'] . "]";
+    $out[] = [
+      'label' => $label,
+      'value' => (int)$r['id'],
+      'disp'  => (int)$r['exemplares_disponiveis']
+    ];
+  }
+  echo json_encode($out, JSON_UNESCAPED_UNICODE);
+  exit;
+}
