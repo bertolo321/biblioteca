@@ -4,7 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7155d615-525a-4ddf-b761-162b47fc7a8e" name="Changes" comment="" />
+    <list default="true" id="7155d615-525a-4ddf-b761-162b47fc7a8e" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/helpers.php" beforeDir="false" afterPath="$PROJECT_DIR$/config/helpers.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controllers/AlunosController.php" beforeDir="false" afterPath="$PROJECT_DIR$/controllers/AlunosController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controllers/EmprestimosController.php" beforeDir="false" afterPath="$PROJECT_DIR$/controllers/EmprestimosController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controllers/LivrosController.php" beforeDir="false" afterPath="$PROJECT_DIR$/controllers/LivrosController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controllers/RelatoriosController.php" beforeDir="false" afterPath="$PROJECT_DIR$/controllers/RelatoriosController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/includes/header.php" beforeDir="false" afterPath="$PROJECT_DIR$/includes/header.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/includes/menu.php" beforeDir="false" afterPath="$PROJECT_DIR$/includes/menu.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/includes/navbar.php" beforeDir="false" afterPath="$PROJECT_DIR$/includes/navbar.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/alunos/list.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/alunos/list.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/alunos/por_turma.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/alunos/por_turma.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/emprestimos/list.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/emprestimos/list.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/includes/footer.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/includes/footer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/includes/header.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/includes/header.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/includes/menu.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/includes/menu.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/relatorios/livros.php" beforeDir="false" afterPath="$PROJECT_DIR$/views/relatorios/livros.php" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -12,6 +29,9 @@
   </component>
   <component name="ComposerSettings">
     <execution />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
   <component name="ProjectColorInfo">{
@@ -22,20 +42,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/laragon/www/biblioteca&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "E:/laragon/www/biblioteca",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -53,6 +75,7 @@
       <updated>1755985824634</updated>
       <workItem from="1755985825696" duration="2551000" />
       <workItem from="1756049153357" duration="10000" />
+      <workItem from="1756343317896" duration="1026000" />
     </task>
     <servers />
   </component>

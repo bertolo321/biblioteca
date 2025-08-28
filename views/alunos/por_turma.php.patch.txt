@@ -1,0 +1,7 @@
+<?php
+// biblioteca/views/alunos/por_turma.php (trecho do filtro de Turma)
+// Substitua o loop das turmas por este:
+
+<?php foreach (['A','B','C','D','E','F','G','H'] as $t): ?>
+  <option value="<?= $t ?>" <?= $turma===$t?'selected':'' ?>><?= $t ?></option>
+<?php endforeach; ?>

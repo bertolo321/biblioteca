@@ -1,0 +1,9 @@
+<?php
+// biblioteca/controllers/AlunosController.php (trecho relevante de validação)
+// Substitua a função valida_turma_local existente por esta:
+
+function valida_turma_local($turma){
+  $turma = strtoupper((string)$turma);
+  $permitidas = ['A','B','C','D','E','F','G','H'];
+  return in_array($turma, $permitidas, true) ? $turma : null;
+}

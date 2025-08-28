@@ -106,5 +106,3 @@
   <?php endif; ?>
 </div>
 <?php include __DIR__ . '/../../includes/footer.php'; ?>
-
-<!-- Botão Extraviar será mostrado quando houver $row['livro_id'] -->

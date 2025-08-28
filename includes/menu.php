@@ -1,5 +1,5 @@
 <?php
-// includes/menu.php — Menu simples, sem dropdown (100% clicável)
+// biblioteca/includes/menu.php
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
   <div class="container-fluid">

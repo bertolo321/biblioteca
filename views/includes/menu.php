@@ -1,36 +1,24 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<?php
+// biblioteca/views/includes/menu.php — com item "Relatório de Livros"
+?>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/biblioteca/public">Colégio Estadual Cívico-Militar Vereador Luiz Zanchim</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <a class="navbar-brand fw-semibold" href="<?= base_url('dashboard') ?>">Biblioteca</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="relatorioDropdown" role="button" data-bs-toggle="dropdown">
-            Relatórios
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="relatorioDropdown">
-            <li><a class="dropdown-item" href="/biblioteca/public/relatorios">Geral</a></li>
-            <li><a class="dropdown-item" href="/biblioteca/public/relatorios/extraviados">Livros Extraviados</a></li>
-          </ul>
-        </li>
-        <li class="nav-item dropdown">
-  <a class="nav-link dropdown-toggle" href="#" id="alunoDropdown" role="button" data-bs-toggle="dropdown">Alunos</a>
-  <ul class="dropdown-menu" aria-labelledby="alunoDropdown">
-    <li><a class="dropdown-item" href="/biblioteca/public/alunos?action=create">Cadastrar aluno</a></li>
-    <li><a class="dropdown-item" href="/biblioteca/public/alunos?action=por_turma">Listar aluno por turma</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="/biblioteca/public/alunos">Listar/gerenciar</a></li>
-  </ul>
-</li>
-        <li class="nav-item"><a class="nav-link" href="/biblioteca/public/livros">Cadastrar Livro</a></li>
-        <li class="nav-item"><a class="nav-link" href="/biblioteca/public/livros/gerenciar">Gerenciar Livros</a></li>
-        <li class="nav-item"><a class="nav-link" href="/biblioteca/public/emprestimos">Empréstimos</a></li>
-        <li class="nav-item"><a class="nav-link" href="/biblioteca/public/buscar_cgm">Buscar CGM</a></li>
-      
-<li><a class="dropdown-item" href="/biblioteca/public/relatorios/livros?sort=titulo">Relatório de Livros</a></li>
-</ul>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('alunos') ?>">Alunos</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('livros') ?>">Livros</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('emprestimos') ?>">Empréstimos</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('relatorios') ?>">Relatórios</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('relatorios/livros') ?>?sort=titulo">Relatório de Livros</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-light" href="<?= base_url('dashboard') ?>">Dashboard</a>
+      </div>
     </div>
   </div>
 </nav>

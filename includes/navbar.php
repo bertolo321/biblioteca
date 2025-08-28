@@ -10,7 +10,7 @@
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item"><a class="nav-link" href="<?= base_url('dashboard') ?>">Início</a></li>
 
-        <!-- Alunos: agora como dropdown -->
+        <!-- Alunos -->
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="alunoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Alunos
@@ -23,7 +23,7 @@
           </ul>
         </li>
 
-        <!-- Mantém os demais itens existentes -->
+        <!-- Livros -->
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="livrosDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Livros
@@ -36,10 +36,20 @@
 
         <li class="nav-item"><a class="nav-link" href="<?= base_url('emprestimos') ?>">Empréstimos</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= base_url('buscar_cgm') ?>">Buscar CGM</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= base_url('relatorios') ?>">Relatórios</a></li>
+
+        <!-- Relatórios (agora dropdown) -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="relatoriosDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Relatórios
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="relatoriosDrop">
+            <li><a class="dropdown-item" href="<?= base_url('relatorios/livros') ?>?sort=titulo">Relatório de Livros</a></li>
+            <li><a class="dropdown-item" href="<?= base_url('relatorios') ?>">Outros relatórios</a></li>
+          </ul>
+        </li>
       </ul>
 
-      <!-- Espaço à direita (se desejar adicionar algo no futuro) -->
+      <!-- Espaço à direita -->
       <div class="d-flex"></div>
     </div>
   </div>

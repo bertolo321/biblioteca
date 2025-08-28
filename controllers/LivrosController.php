@@ -8,86 +8,74 @@ $per_page = 10;
  * EXTRAVIAR (GET/POST) — com aluno que extraviou
  */
 if ($action === 'extraviar') {
-  if (session_status()===PHP_SESSION_NONE) session_start();
   $id = (int)($_GET['id'] ?? 0);
-  if ($id <= 0) { $_SESSION['flash'] = "Livro inválido."; redirect('livros'); }
-
-  // Carrega livro
-  $st = $pdo->prepare("SELECT id, titulo, autor, numero_livro, exemplares_totais, exemplares_disponiveis FROM livros WHERE id=?");
-  $st->execute([$id]);
-  $livro = $st->fetch();
-  if (!$livro) { $_SESSION['flash'] = "Livro não encontrado."; redirect('livros'); }
-
-  // Tenta pré-preencher com empréstimo aberto do livro
-  $prefill = ['aluno_id'=>null,'nome'=>null,'cgm'=>null,'data_extravio'=>date('Y-m-d')];
-  /* PREFILL OVERRIDES VIA GET */
-  if (isset($_GET['aluno_id']) && (int)$_GET['aluno_id']>0) { $prefill['aluno_id']=(int)$_GET['aluno_id']; }
-  if (isset($_GET['cgm']) && $_GET['cgm']!=='') { $prefill['cgm']=$_GET['cgm']; }
-
-  $s = $pdo->prepare("SELECT a.id AS aluno_id, a.nome, a.cgm
-                        FROM emprestimos e
-                        JOIN alunos a ON a.id = e.aluno_id
-                       WHERE e.livro_id = ? AND e.status='aberto'
-                       ORDER BY e.id DESC LIMIT 1");
-  $s->execute([$id]);
-  if ($row = $s->fetch()) {
-    $prefill['aluno_id'] = (int)$row['aluno_id'];
-    $prefill['nome']     = $row['nome'];
-    $prefill['cgm']      = $row['cgm'];
-  }
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $motivo = trim($_POST['motivo'] ?? '');
-    $data_extravio = trim($_POST['data_extravio'] ?? '');
-    if ($data_extravio === '') $data_extravio = date('Y-m-d');
-
-    // Resolve aluno: prioridade para aluno_id enviado; senão tenta pelo CGM informado
+    $motivo   = trim($_POST['motivo'] ?? '');
     $aluno_id = (int)($_POST['aluno_id'] ?? 0);
-    $cgm_in = trim($_POST['cgm'] ?? '');
-    if ($aluno_id <= 0 && $cgm_in !== '') {
-      $cgm_digits = preg_replace('/\D+/', '', $cgm_in);
-      if ($cgm_digits !== '') {
-        $qs = $pdo->prepare("SELECT id FROM alunos WHERE REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(COALESCE(cgm,''),' ',''),'.',''),'-',''),'(',''),')','') = ? LIMIT 1");
-        $qs->execute([$cgm_digits]);
-        $aluno_id = (int)($qs->fetchColumn() ?: 0);
-      }
-    }
-    if ($aluno_id <= 0) $aluno_id = null; // opcional
 
+    $pdo->beginTransaction();
     try {
-      $pdo->beginTransaction();
+      // 1) Registra log do extravio (com aluno) — requer migration abaixo
+      $pdo->prepare("INSERT INTO livros_extravios (livro_id, aluno_id, motivo, data_extravio) VALUES (?, ?, ?, CURDATE())")
+          ->execute([$id, $aluno_id ?: null, $motivo !== '' ? $motivo : null]);
 
-      // 1) registra extravio com data informada
-      $ins = $pdo->prepare("INSERT INTO livros_extravios (livro_id, aluno_id, motivo, data_extravio) VALUES (?, ?, ?, ?)");
-      $ins->execute([$id, $aluno_id, $motivo !== '' ? $motivo : null, $data_extravio]);
-
-      // 2) fecha empréstimo aberto desse livro/aluno (se houver)
+      // 2) Se existir empréstimo ABERTO deste livro para este aluno, encerra
       if ($aluno_id) {
-        $pdo->prepare("UPDATE emprestimos SET status='devolvido', data_devolucao = ? WHERE status='aberto' AND livro_id=? AND aluno_id=?")
-            ->execute([$data_extravio, $id, $aluno_id]);
-      } else {
-        $pdo->prepare("UPDATE emprestimos SET status='devolvido', data_devolucao = ? WHERE status='aberto' AND livro_id=?")
-            ->execute([$data_extravio, $id]);
+        $pdo->prepare("UPDATE emprestimos 
+                          SET status='devolvido', data_devolucao=CURDATE() 
+                        WHERE livro_id=? AND aluno_id=? AND status='aberto'")
+            ->execute([$id, $aluno_id]);
       }
 
-      // 3) ajusta estoque: -1 total e -1 disponível
-      $pdo->prepare("UPDATE livros
-                        SET exemplares_totais      = GREATEST(0, exemplares_totais - 1),
-                            exemplares_disponiveis = GREATEST(0, exemplares_disponiveis - 1),
-                            extraviados            = extraviados + 1
-                      WHERE id=?")->execute([$id]);
+      // 3) Ajusta estoque (não negativos) e incrementa extraviados
+      $st = $pdo->prepare("SELECT exemplares_totais, exemplares_disponiveis FROM livros WHERE id=? FOR UPDATE");
+      $st->execute([$id]); 
+      $row = $st->fetch();
+      if ($row) {
+        $tot        = max(0, (int)$row['exemplares_totais'] - 1);
+        $disp_atual = (int)$row['exemplares_disponiveis'];
+        $disp       = $disp_atual > 0 ? $disp_atual - 1 : 0;
+        if ($disp > $tot) $disp = $tot;
+        $pdo->prepare("UPDATE livros 
+                       SET exemplares_totais=?, exemplares_disponiveis=?, extraviados=extraviados+1 
+                       WHERE id=?")
+            ->execute([$tot, $disp, $id]);
+      }
 
       $pdo->commit();
       $_SESSION['flash'] = "Extravio registrado com sucesso.";
-      redirect('livros');
     } catch (Throwable $e) {
-      if ($pdo->inTransaction()) $pdo->rollBack();
+      $pdo->rollBack();
       $_SESSION['flash'] = "Falha ao registrar extravio: " . $e->getMessage();
     }
-  }
+    redirect('livros/gerenciar');
+  } else {
+    // Carrega livro
+    $st = $pdo->prepare("SELECT * FROM livros WHERE id=?"); 
+    $st->execute([$id]); 
+    $livro = $st->fetch();
+    if (!$livro) { $_SESSION['flash'] = "Livro não encontrado."; redirect('livros/gerenciar'); }
 
-  include __DIR__ . '/../views/livros/extraviar.php';
-  return;
+    // Lista empréstimos abertos deste livro (para seleção direta do aluno certo)
+    $st2 = $pdo->prepare("SELECT e.aluno_id, a.nome, a.cgm, e.data_emprestimo
+                            FROM emprestimos e 
+                            JOIN alunos a ON a.id=e.aluno_id
+                           WHERE e.livro_id=? AND e.status='aberto'
+                           ORDER BY e.data_emprestimo DESC");
+    $st2->execute([$id]);
+    $emprestimos_abertos = $st2->fetchAll();
+
+    // Fallback: se não houver abertos, lista geral (atenção a volume; ok para escolas pequenas)
+    if (empty($emprestimos_abertos)) {
+      $alunos_todos = $pdo->query("SELECT id, nome, cgm FROM alunos ORDER BY nome")->fetchAll();
+    } else {
+      $alunos_todos = [];
+    }
+
+    include __DIR__ . '/../views/livros/extraviar.php';
+    exit;
+  }
 }
 
 /**

@@ -1,123 +1,34 @@
 <?php
-require __DIR__ . '/../config/bootstrap.php';
-
-$action = $_GET['action'] ?? null;
-$page = max(1, (int)($_GET['page'] ?? 1));
-$per_page = 10;
-
-/* CREATE (POST) */
-if ($action==='create' && $_SERVER['REQUEST_METHOD']==='POST'){
-  try {
-    $nome=trim($_POST['nome'] ?? '');
-    $email=trim($_POST['email'] ?? '');
-    $cgm=trim($_POST['cgm'] ?? '');
-    $turma_ano=trim($_POST['turma_ano'] ?? '');
-    $turma_letra=strtoupper(trim($_POST['turma_letra'] ?? 'A'));
-    if ($nome==='' || $cgm==='') throw new RuntimeException("Preencha nome e CGM.");
-    $st=$pdo->prepare("INSERT INTO alunos (nome,email,cgm,turma_ano,turma_letra) VALUES (?,?,?,?,?)");
-    $st->execute([$nome,$email,$cgm,$turma_ano,$turma_letra]);
-    $_SESSION['flash']="Aluno cadastrado.";
-  } catch (Throwable $e) {
-    $_SESSION['flash']="Falha: ".$e->getMessage();
-  }
-  header("Location: " . base_url('alunos')); exit;
+require_once __DIR__ . '/../config/bootstrap.php';
+$action = $_GET['action'] ?? '';
+function post($k,$d=null){return isset($_POST[$k])?trim($_POST[$k]):$d;}
+function valida_turma_local($t){$t=strtoupper((string)$t);$p=['A','B','C','D','E','F','G','H'];return in_array($t,$p,true)?$t:null;}
+function serie_norm_local($s){$n=preg_replace('/\D+/','',(string)$s);return $n!==''?$n:(string)$s;}
+function precisa_modalidade_local($s){$s=serie_norm_local($s);return in_array($s,['1','2','3'],true);}
+function serie_valida_local($s){$s=serie_norm_local($s);return in_array($s,['6','7','8','9','1','2','3'],true);}
+if($action==='create' && $_SERVER['REQUEST_METHOD']==='GET'){include __DIR__.'/../views/alunos/form.php';exit;}
+if($action==='create' && $_SERVER['REQUEST_METHOD']==='POST'){
+  $nome=post('nome');$serie=serie_norm_local(post('serie'));$turma=valida_turma_local(post('turma'));
+  $cgm=post('cgm');$email=post('email');$modalidade=post('modalidade');
+  if(!$nome||!$serie||!$turma||!$cgm||!$email){if(session_status()===PHP_SESSION_NONE)session_start();$_SESSION['flash']='Preencha todos os campos (incluindo e-mail).';include __DIR__.'/../views/alunos/form.php';exit;}
+  if(!filter_var($email,FILTER_VALIDATE_EMAIL)){if(session_status()===PHP_SESSION_NONE)session_start();$_SESSION['flash']='Informe um e-mail válido.';include __DIR__.'/../views/alunos/form.php';exit;}
+  if(!serie_valida_local($serie)){if(session_status()===PHP_SESSION_NONE)session_start();$_SESSION['flash']='Série inválida.';include __DIR__.'/../views/alunos/form.php';exit;}
+  if(precisa_modalidade_local($serie)){if(!in_array($modalidade,['NEM','TEC'],true)){if(session_status()===PHP_SESSION_NONE)session_start();$_SESSION['flash']='Selecione NEM ou TEC para 1º, 2º e 3º.';include __DIR__.'/../views/alunos/form.php';exit;}}else{$modalidade=null;}
+  $stmt=$pdo->prepare("INSERT INTO alunos (nome,email,serie,turma,cgm,modalidade) VALUES (?,?,?,?,?,?)");$stmt->execute([$nome,$email,$serie,$turma,$cgm,$modalidade]);redirect('alunos');
 }
-
-/* EDIT (GET/POST) */
-if ($action==='edit'){
-  $id=(int)($_GET['id'] ?? ($_GET[0] ?? 0)); // compat: /alunos/edit/{id} ou ?id=
-  if ($_SERVER['REQUEST_METHOD']==='POST'){
-    try{
-      $nome=trim($_POST['nome'] ?? '');
-      $email=trim($_POST['email'] ?? '');
-      $cgm=trim($_POST['cgm'] ?? '');
-      $turma_ano=trim($_POST['turma_ano'] ?? '');
-      $turma_letra=strtoupper(trim($_POST['turma_letra'] ?? 'A'));
-      $st=$pdo->prepare("UPDATE alunos SET nome=?, email=?, cgm=?, turma_ano=?, turma_letra=? WHERE id=?");
-      $st->execute([$nome,$email,$cgm,$turma_ano,$turma_letra,$id]);
-      $_SESSION['flash']="Aluno atualizado.";
-    } catch (Throwable $e){
-      $_SESSION['flash']="Falha: ".$e->getMessage();
-    }
-    header("Location: " . base_url('alunos')); exit;
-  } else {
-    $st=$pdo->prepare("SELECT * FROM alunos WHERE id=?");
-    $st->execute([$id]);
-    $aluno=$st->fetch();
-    include __DIR__ . '/../views/alunos/edit.php'; exit;
-  }
+if($action==='update' && $_SERVER['REQUEST_METHOD']==='POST'){
+  $id=(int)($_POST['id']??0);$nome=post('nome');$serie=serie_norm_local(post('serie'));$turma=valida_turma_local(post('turma'));
+  $cgm=post('cgm');$email=post('email');$modalidade=post('modalidade');
+  $stmt=$pdo->prepare("UPDATE alunos SET nome=?,email=?,serie=?,turma=?,cgm=?,modalidade=? WHERE id=?");$stmt->execute([$nome,$email,$serie,$turma,$cgm,$modalidade,$id]);redirect('alunos');
 }
-
-/* === NOVO: tela CREATE (GET) só formulário === */
-if ($action==='create' && $_SERVER['REQUEST_METHOD']!=='POST'){
-  include __DIR__ . '/../views/alunos/create.php'; exit;
+if($action==='delete' && $_SERVER['REQUEST_METHOD']==='POST'){$id=(int)($_POST['id']??0);if($id>0){$stmt=$pdo->prepare("DELETE FROM alunos WHERE id=?");$stmt->execute([$id]);}redirect('alunos');}
+if($action==='por_turma'){
+  $serie=isset($_GET['serie'])?serie_norm_local($_GET['serie']):'';$turma=isset($_GET['turma'])?valida_turma_local($_GET['turma']):'';$modalidade=$_GET['modalidade']??'';
+  $params=[];$where=[];if($serie!==''&&serie_valida_local($serie)){$where[]="serie = ?";$params[]=$serie;}if($turma!==null&&$turma!==''){$where[]="turma = ?";$params[]=$turma;}
+  if($modalidade!==''&&in_array($modalidade,['NEM','TEC'],true)){$where[]="modalidade = ?";$params[]=$modalidade;}
+  $sql="SELECT id,nome,email,serie,turma,cgm,modalidade FROM alunos";if(!empty($where)){$sql.=" WHERE ".implode(" AND ",$where);} $sql.=" ORDER BY nome ASC";
+  $stmt=$pdo->prepare($sql);$stmt->execute($params);$alunos_filtrados=$stmt->fetchAll();$filtros=['serie'=>$serie,'turma'=>$turma,'modalidade'=>$modalidade,'print'=>(int)($_GET['print']??0)===1];
+  include __DIR__.'/../views/alunos/por_turma.php';exit;
 }
-
-/* === NOVO: listar por turma (GET) com normalização de ano === */
-if ($action==='por_turma'){
-  $anoReq = trim($_GET['ano'] ?? '');
-  $letraReq = strtoupper(trim($_GET['letra'] ?? ''));
-  // normaliza anos: aceita "6" ou "6º" -> "6º", etc.
-  $map = ['6'=>'6º','7'=>'7º','8'=>'8º','9'=>'9º','1'=>'1º','2'=>'2º','3'=>'3º'];
-  $anoDB = $anoReq;
-  if (isset($map[$anoReq])) $anoDB = $map[$anoReq];
-  // se veio já com º mantém
-  if ($anoReq!=='' && substr($anoReq, -2)==='º') $anoDB = $anoReq;
-
-  $alunos_por_turma = [];
-  if ($anoDB !== '' && $letraReq !== '') {
-    $st = $pdo->prepare("SELECT * FROM alunos WHERE turma_ano=? AND turma_letra=? ORDER BY nome ASC");
-    $st->execute([$anoDB, $letraReq]);
-    $alunos_por_turma = $st->fetchAll();
-  }
-  include __DIR__ . '/../views/alunos/por_turma.php'; exit;
-}
-
-/* DELETE */
-if ($action==='delete'){
-  $id=(int)($_GET['id'] ?? ($_GET[0] ?? 0));
-  try{
-    $pdo->prepare("DELETE FROM alunos WHERE id=?")->execute([$id]);
-    $_SESSION['flash']="Aluno excluído.";
-  } catch (Throwable $e){ $_SESSION['flash']="Falha: ".$e->getMessage(); }
-  header("Location: " . base_url('alunos')); exit;
-}
-
-/* === LISTAR/GERENCIAR: só busca e tabela === */
-$q=trim($_GET['q'] ?? '');
-$where='1=1'; $args=[];
-if ($q!==''){
-  $where.=" AND (nome LIKE ? OR email LIKE ? OR cgm LIKE ?)";
-  $args=array_fill(0,3,"%$q%");
-}
-$offset=($page-1)*$per_page;
-$st=$pdo->prepare("SELECT SQL_CALC_FOUND_ROWS * FROM alunos WHERE $where ORDER BY nome ASC LIMIT $offset,$per_page");
-$st->execute($args);
-$alunos=$st->fetchAll();
-$total=(int)$pdo->query("SELECT FOUND_ROWS()")->fetchColumn();
-include __DIR__ . '/../views/alunos/list.php';
-
-if ($action === 'delete') {
-  $id = (int)($_GET['id'] ?? 0);
-  try {
-    // 1) Verifica se há empréstimos em aberto para este aluno
-    $st = $pdo->prepare("SELECT COUNT(*) FROM emprestimos WHERE aluno_id = ? AND status = 'aberto'");
-    $st->execute([$id]);
-    $abertos = (int)$st->fetchColumn();
-
-    if ($abertos > 0) {
-      $_SESSION['flash'] = "Não é possível excluir: o aluno possui {$abertos} empréstimo(s) em aberto.";
-      redirect('alunos');
-    }
-
-    // 2) Se não há abertos, libera histórico de devolvidos (aluno_id=NULL)
-    $pdo->prepare("UPDATE emprestimos SET aluno_id = NULL WHERE aluno_id = ? AND status <> 'aberto'")->execute([$id]);
-
-    // 3) Exclui aluno
-    $pdo->prepare("DELETE FROM alunos WHERE id = ?")->execute([$id]);
-    $_SESSION['flash'] = "Aluno excluído.";
-  } catch (Throwable $e) {
-    $_SESSION['flash'] = "Erro ao excluir aluno: " . $e->getMessage();
-  }
-  redirect('alunos');
-}
+if($action==='edit'){$id=(int)($_GET['id']??0);$stmt=$pdo->prepare("SELECT * FROM alunos WHERE id=?");$stmt->execute([$id]);$aluno=$stmt->fetch();include __DIR__.'/../views/alunos/form.php';exit;}
+include __DIR__.'/../views/alunos/list.php';

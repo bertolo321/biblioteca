@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../config/bootstrap.php'; $res=$pdo->query('SHOW COLUMNS FROM alunos')->fetchAll(PDO::FETCH_COLUMN); header('Content-Type:text/plain'); echo implode("\n",$res);
